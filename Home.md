@@ -14,4 +14,5 @@ Welcome to the JU Forum wiki!
 
 # Overview of the project
 
-## Story Description: JU Forum is a university community platform where students, teachers, and staff can share announcements, ask questions, create polls, and communicate easily. It helps users stay connected, exchange ideas, and access important information in one place. The goal of JU Forum is to improve communication and build a more active and collaborative campus community.
+## Story Description: 
+JU Forum is a university community platform where students, teachers, and staff can share announcements, ask questions, create polls, and communicate easily. It helps users stay connected, exchange ideas, and access important information in one place. The goal of JU Forum is to improve communication and build a more active and collaborative campus community.
