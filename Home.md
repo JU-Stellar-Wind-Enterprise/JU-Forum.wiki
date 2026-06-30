@@ -3,12 +3,12 @@ Welcome to the JU Forum wiki!
 # Team and Title Details
 
 ## Team members :
-1. Abdul Kaium
-2. Md. Robiul Islam
-3. Jannatul Mawa
-4. Sabia Akter Trisha
-5. Orthita biswash
-6. Mariam Mahajabin
+1. Abdul Kaium (366)
+2. Md. Robiul Islam (373)
+3. Jannatul Mawa (386)
+4. Sabia Akter Trisha (387)
+5. Orthita biswash (398)
+6. Mariam Mahajabin (401)
 
 ## Project Title: JU Forum
 
