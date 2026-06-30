@@ -52,6 +52,7 @@ flowchart TD
         U1[Student]:::green --> A1
         U2[Teacher]:::green --> A1
     end
+```
 
 # 🖥️ User Interface (UI) Design & Layouts
 
