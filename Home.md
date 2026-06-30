@@ -17,12 +17,42 @@ Welcome to the JU Forum wiki!
 ## Project Description: 
 JU Forum is a university community platform where students, teachers, and staff can share announcements, ask questions, create polls, and communicate easily. It helps users stay connected, exchange ideas, and access important information in one place. The goal of JU Forum is to improve communication and build a more active and collaborative campus community.
 
-##  <span style="color:#dc3545;">**Visual Style**</span>
+## Visual Style
 * **Academic Minimalism:** A clean, professional, and clutter-free user interface that minimizes distractions and maximizes readability.
 * **Color Palette:** A cohesive **"Cool Tech & Institutional"** palette utilizing **Deep Navies/Blues** (representing trust and structure), **Clean Whites**, and **Subtle Slate Gray** backgrounds, with energetic accent colors for notifications and key actions.
 * **Layout Structure:** Inspired by structured platforms like *Reddit* and *Discord* but stripped of chaotic visual elements. It features clear typography, a **card-based system for discussion threads**, and intuitive nested structures for different boards and departments.
 
+## Project Flow Screens
 
+```mermaid
+---
+config:
+  layout: elk
+---
+
+flowchart TD
+    classDef blue fill:#f0f9ff,stroke:#38bdf8
+    classDef purple fill:#f5f3ff,stroke:#a78bfa
+    classDef green fill:#f0fdf4,stroke:#4ade80
+
+    subgraph Access["Access Control"]
+        A1[Login Page]:::blue --> A2{Verify University Email?}
+        A2 -->|Valid| A3[Forum Home]:::purple
+        A2 -->|Invalid| A4[Access Denied]
+    end
+
+    subgraph Forum["Forum Navigation"]
+        A3 --> F1[Categories List]
+        F1 --> F2[Topic List]
+        F2 --> F3[Post Detail / Replies]
+        F3 --> F4[Add Reply / Start New Topic]
+    end
+
+    subgraph UserRoles["User Roles"]
+        U1[Student]:::green --> A1
+        U2[Teacher]:::green --> A1
+    end
+```
 
 ##  <span style="color:#fd7e14;">**Audio Style**</span>
 * **Functional & Non-Intrusive:** Because the platform is primarily intended for use in academic settings—such as libraries, study halls, and classrooms—the audio profile is designed to be completely unobtrusive.
