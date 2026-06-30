@@ -28,3 +28,54 @@ JU Forum is a university community platform where students, teachers, and staff 
 * **Functional & Non-Intrusive:** Because the platform is primarily intended for use in academic settings—such as libraries, study halls, and classrooms—the audio profile is designed to be completely unobtrusive.
 * **UI Sound Effects:** Low-frequency, soft haptic-like clicks for navigation and gentle, muted tones for real-time notifications that inform the user without causing a distraction.
 * **User Control:** A **global mute system** that strictly adheres to the device's native silent settings, ensuring a quiet browsing experience by default.
+
+
+#  Assets Required
+
+## Images
+- JU Forum logo
+- University logo
+- Default profile picture
+- User profile picture
+- Category icons
+- Notification icon
+- Search icon
+- Report icon
+- Friend request icon
+- Message icon
+- Announcement icon
+
+## UI Pages
+- Home page
+- Login page
+- Registration page
+- News Feed
+- Post page
+- Comment section
+- Direct Message page
+- User Profile page
+- Friend Request page
+- Announcement page
+- Report page
+- Subforum page
+- Admin Dashboard
+
+## Database
+- Users
+- Roles
+- Posts
+- Comments
+- Announcements
+- Friend Requests
+- Messages
+- Reports
+- Notifications
+- Subforums
+
+## Security
+- Password encryption
+- University email verification
+- Admin approval
+- Login security
+- User roles
+- Session management
