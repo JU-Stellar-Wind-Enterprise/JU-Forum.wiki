@@ -52,7 +52,66 @@ flowchart TD
         U1[Student]:::green --> A1
         U2[Teacher]:::green --> A1
     end
-```
+
+# 🖥️ User Interface (UI) Design & Layouts
+
+This section describes the layout, key structural components, and UI/UX flows of the **University Discussion Forum**. The interface is built using an **Academic Minimalist** approach to ensure high readability and distraction-free navigation.
+
+---
+
+## 1. Auth Gate (Login & Registration Page)
+
+The entry point of the platform, designed to be clean, centralized, and secure.
+
+* **Layout Structure:** A split-screen or centered card layout with a clean academic backdrop.
+* **Key Components:**
+  * `<input>` fields with real-time validation for the **Valid University Email** (e.g., checks for proper domain extensions).
+  * Secure, masked Password input fields with a live **Password Strength Meter**.
+  * A clear action toggle between `Sign In` and `Create an Account`.
+* **Visual Cues:** * Errors (e.g., invalid email domain or weak password) are highlighted with a <span style="color:#dc3545;">**soft red border**</span> and inline warning helper text.
+  * Successful inputs show a subtle <span style="color:#28a745;">**green checkmark**</span>.
+
+---
+
+## 2. Main Dashboard & Home Feed (`DiscussionBoards`)
+
+The primary landing page after a successful login. It displays the main structural boards of the forum.
+
+* **Layout Structure:** A **3-Column Grid Layout** optimized for desktop and beautifully stacked on mobile:
+  * **Left Sidebar:** Navigation panel displaying User Profile summary, Shortcuts, and a nested list of authorized **Discussion Boards/Groups** (e.g., *CSE Department*, *Exam Notices*, *Extra-Curricular Clubs*).
+  * **Center Feed:** A dynamic, scrollable list of recent **Discussion Threads** and **Official Announcements**.
+  * **Right Sidebar:** Widgets for *Pinned Global Threads*, *Active Users*, and *Recent Guidelines*.
+* **Visual Highlights:**
+  * <span style="color:#0056b3;">**Official Announcements:**</span> Created by `Teachers`, these threads are prominently pinned at the top with a distinct, glowing accent boundary and a **[Notice]** badge.
+  * **Card-Based Threads:** Each thread is encased in a clean white/slate-gray card showing the Title, Author's Nickname/Role, tags, and reply counts.
+
+---
+
+## 3. Thread View & Interactive Workspace (`Thread & Replies`)
+
+The workspace where deep academic and administrative discussions take place in a nested structure.
+
+* **Layout Structure:** A continuous vertical tree layout that handles deeply nested conversations cleanly.
+* **Key Components:**
+  * **Main Thread Post:** Features large, high-contrast typography for the Title and a rich-text format for the content body.
+  * **User Identity Badges:** Distinct tags next to usernames to instantly verify roles (e.g., `[Student]`, <span style="color:#0056b3;">**[Teacher]**</span>, <span style="color:#fd7e14;">**[Moderator]**</span>).
+  * **Nested Reply Sections:** Indented comment blocks showing clear visual connectors (vertical lines) to maintain conversational context.
+  * **Action Bar:** Instant inline utility buttons for `Reply`, `Edit` (if owner), and <span style="color:#dc3545;">**Report Content**</span>.
+
+---
+
+## 4. Control Panels (Admin & Moderator Dashboards)
+
+Dedicated management panels tailored for elevated roles (`Admins` and `Moderators`) to maintain community decorum.
+
+### 🛡️ Admin User Verification Queue
+* **Layout:** A structured data table displaying incoming registrations.
+* **Action Items:** Instant action buttons to `Verify & Set Role` (`Student`, `Teacher`, or `Staff`) based on institutional rosters.
+
+### ⚖️ Moderator Report Command Center
+* **Layout:** A split-screen interface displaying reported content on one side and the community guidelines on the other.
+* **Action Items:** Quick-access tools allowing moderators to `Ignore`, `Lock Thread`, `Delete Content`, or <span style="color:#dc3545;">**Suspend User**</span> instantly.
+* **Visual Cues:** High-priority unresolved reports are automatically flagged with an <span style="color:#fd7e14;">**amber alert tag**</span> to ensure immediate attention.
 
 ##  <span style="color:#fd7e14;">**Audio Style**</span>
 * **Functional & Non-Intrusive:** Because the platform is primarily intended for use in academic settings—such as libraries, study halls, and classrooms—the audio profile is designed to be completely unobtrusive.
