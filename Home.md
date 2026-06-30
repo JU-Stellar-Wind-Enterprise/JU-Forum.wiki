@@ -119,6 +119,32 @@ Dedicated management panels tailored for elevated roles (`Admins` and `Moderator
 * **User Control:** A **global mute system** that strictly adheres to the device's native silent settings, ensuring a quiet browsing experience by default.
 
 
+# User Interface
+
+# Direct Message:
+## 1. Direct Message List Screen
+
+* Displays a list of recent conversations with user names, profile pictures, last message preview, and message timestamps.
+* Includes a **Search** bar to find registered users by name or university email.
+* A **New Message** button allows users to start a new conversation.
+* **Sound:** Soft click sound when opening a conversation or starting a new message.
+
+## 2. Chat Conversation Screen
+
+* Shows the recipient's name and profile picture at the top.
+* Messages are displayed in **chat bubbles** in chronological order, with sent messages aligned to the right and received messages aligned to the left.
+* Includes a text input box and a **Send** button.
+* Empty messages are prevented, and error messages appear below the input field if needed.
+* **Sound:** A click sound when sending a message and a short notification sound after successful delivery.
+
+## 3. Message Notification Screen
+
+* When a new message arrives, a notification badge appears on the message icon and a popup notification is displayed.
+* Opening the notification takes the user directly to the conversation.
+* If message delivery fails, an error message is shown with the option to try again.
+* **Sound:** A brief notification sound for new incoming messages.
+
+
 #  Assets Required
 
 ## Images
