@@ -119,31 +119,33 @@ Dedicated management panels tailored for elevated roles (`Admins` and `Moderator
 * **UI Sound Effects:** Low-frequency, soft haptic-like clicks for navigation and gentle, muted tones for real-time notifications that inform the user without causing a distraction.
 * **User Control:** A **global mute system** that strictly adheres to the device's native silent settings, ensuring a quiet browsing experience by default.
 
+## **Poll Workspace (`Create & Vote Poll`)**
 
-# User Interface
+The interactive workspace where students, teachers, and staff can create polls, vote, and instantly view community opinions.
 
-# Direct Message:
-## 1. Direct Message List Screen
+* **Layout Structure:** A clean, card-based interface displaying the poll question, voting options, progress indicators, and live results.
+* **Key Components:**
 
-* Displays a list of recent conversations with user names, profile pictures, last message preview, and message timestamps.
-* Includes a **Search** bar to find registered users by name or university email.
-* A **New Message** button allows users to start a new conversation.
-* **Sound:** Soft click sound when opening a conversation or starting a new message.
+  * **Poll Header:** Displays the **Poll Title**, category, creator name, creation date, and poll closing date using clear, high-contrast typography.
+  * **Poll Question & Description:** Shows the main question with an optional description to provide additional context.
+  * **Voting Options:** Radio button (single-choice) or checkbox (if multiple-choice is enabled) list with a **Vote** button.
+  * **Live Results Panel:** Displays the total number of votes, percentage bars for each option, and indicates whether the poll is **Active** or **Closed**.
+  * **User Status & Permission Badge:** Clearly shows whether the user has already voted and whether they have permission to create or manage polls.
+  * **Action Bar:** Instant inline utility buttons for **Vote**, **Edit Poll** (if creator), **Close Poll** (if creator or moderator), **Delete Poll** (if authorized), and **Report Poll**.
 
-## 2. Chat Conversation Screen
+### **Direct Message Workspace (`Private Chat`)**
 
-* Shows the recipient's name and profile picture at the top.
-* Messages are displayed in **chat bubbles** in chronological order, with sent messages aligned to the right and received messages aligned to the left.
-* Includes a text input box and a **Send** button.
-* Empty messages are prevented, and error messages appear below the input field if needed.
-* **Sound:** A click sound when sending a message and a short notification sound after successful delivery.
+The private messaging workspace where students, teachers, and staff can communicate securely through one-to-one conversations for academic and university-related discussions.
 
-## 3. Message Notification Screen
+* **Layout Structure:** A modern two-panel chat interface with a **Conversation List** on the left and the **Active Chat Window** on the right for smooth navigation.
+* **Key Components:**
 
-* When a new message arrives, a notification badge appears on the message icon and a popup notification is displayed.
-* Opening the notification takes the user directly to the conversation.
-* If message delivery fails, an error message is shown with the option to try again.
-* **Sound:** A brief notification sound for new incoming messages.
+  * **Conversation List:** Displays recent chats with the recipient's name, **User Identity Badge** (e.g., `[Student]`, **[Teacher]**, **[Staff]**), profile picture, last message preview, unread message count, and timestamp.
+  * **Search & New Message:** A search bar to quickly find registered users by name or university email and start a new conversation.
+  * **Chat Window:** Shows messages in chronological order using separate message bubbles for sender and receiver, along with timestamps and optional read/delivered status.
+  * **Message Composer:** A text input field with a **Send** button for composing and sending messages instantly.
+  * **Notification & Status:** Displays unread message indicators, online/offline status (if available), and alerts users when a new message is received.
+  * **Action Bar:** Instant inline utility buttons for **Send**, **Edit** (if supported before being read), **Delete Conversation**, **Block User** (if permitted), and **Report User/Message**.
 
 
 #  Assets Required
