@@ -119,7 +119,7 @@ Dedicated management panels tailored for elevated roles (`Admins` and `Moderator
 * **UI Sound Effects:** Low-frequency, soft haptic-like clicks for navigation and gentle, muted tones for real-time notifications that inform the user without causing a distraction.
 * **User Control:** A **global mute system** that strictly adheres to the device's native silent settings, ensuring a quiet browsing experience by default.
 
-## **Poll Workspace (`Create & Vote Poll`)**
+## 5.**Poll Workspace (`Create & Vote Poll`)**
 
 The interactive workspace where students, teachers, and staff can create polls, vote, and instantly view community opinions.
 
@@ -133,7 +133,7 @@ The interactive workspace where students, teachers, and staff can create polls, 
   * **User Status & Permission Badge:** Clearly shows whether the user has already voted and whether they have permission to create or manage polls.
   * **Action Bar:** Instant inline utility buttons for **Vote**, **Edit Poll** (if creator), **Close Poll** (if creator or moderator), **Delete Poll** (if authorized), and **Report Poll**.
 
-### **Direct Message Workspace (`Private Chat`)**
+## 6.**Direct Message Workspace (`Private Chat`)**
 
 The private messaging workspace where students, teachers, and staff can communicate securely through one-to-one conversations for academic and university-related discussions.
 
