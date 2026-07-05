@@ -60,18 +60,33 @@ This section describes the layout, key structural components, and UI/UX flows of
 
 ---
 
-## 1. Auth Gate (Login & Registration Page)
+## 1. User Registration
+- Full Name
+- JU Email
+- Phone Number
+- Password & Confirm Password
+- Upload JU ID Card
+- Register Button
 
-The entry point of the platform, designed to be clean, centralized, and secure.
+**Validation**
+- Only JU email
+- Required fields
+- Unique email
+- ID Card: JPG/JPEG/PNG, Max 5 MB
 
-* **Layout Structure:** A split-screen or centered card layout with a clean academic backdrop.
-* **Key Components:**
-  * `<input>` fields with real-time validation for the **Valid University Email** (e.g., checks for proper domain extensions).
-  * Secure, masked Password input fields with a live **Password Strength Meter**.
-  * A clear action toggle between `Sign In` and `Create an Account`.
-* **Visual Cues:** * Errors (e.g., invalid email domain or weak password) are highlighted with a <span style="color:#dc3545;">**soft red border**</span> and inline warning helper text.
-  * Successful inputs show a subtle <span style="color:#28a745;">**green checkmark**</span>.
+---
 
+## User Login
+- User ID
+- Password
+- Login Button
+- Forgot Password
+- Logout
+
+**Validation**
+- Valid User ID & Password
+- OTP for Password Reset
+- Security alert for unusual login
 ---
 
 ## 2. Main Dashboard & Home Feed (`DiscussionBoards`)
@@ -146,6 +161,7 @@ The private messaging workspace where students, teachers, and staff can communic
   * **Message Composer:** A text input field with a **Send** button for composing and sending messages instantly.
   * **Notification & Status:** Displays unread message indicators, online/offline status (if available), and alerts users when a new message is received.
   * **Action Bar:** Instant inline utility buttons for **Send**, **Edit** (if supported before being read), **Delete Conversation**, **Block User** (if permitted), and **Report User/Message**.
+
 
 
 #  Assets Required
