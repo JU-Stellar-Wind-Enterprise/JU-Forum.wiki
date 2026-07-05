@@ -177,6 +177,16 @@ The private messaging workspace where students, teachers, and staff can communic
 - About Me: Max 500 characters
 
 
+# Usage
+
+## User Registration
+1. Fill in the registration form.
+2. Upload JU ID Card.
+3. Submit the request.
+4. Admin approves the registration.
+5. Verify OTP sent to JU email.
+6. Login using User ID and Password.
+
 #  Assets Required
 
 ## Images
