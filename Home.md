@@ -162,6 +162,19 @@ The private messaging workspace where students, teachers, and staff can communic
   * **Notification & Status:** Displays unread message indicators, online/offline status (if available), and alerts users when a new message is received.
   * **Action Bar:** Instant inline utility buttons for **Send**, **Edit** (if supported before being read), **Delete Conversation**, **Block User** (if permitted), and **Report User/Message**.
 
+## 7. Edit User Profile
+- Nickname
+- Profile Picture
+- About Me
+- Interest Tags
+- Save Changes
+
+**Validation**
+- Unique nickname
+- Single word, starts with capital letter
+- Max 10 tags
+- Profile picture: JPG/JPEG/PNG, Max 5 MB
+- About Me: Max 500 characters
 
 
 #  Assets Required
