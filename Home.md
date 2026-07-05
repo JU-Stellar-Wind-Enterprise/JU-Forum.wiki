@@ -285,9 +285,6 @@ Software and services used during development.
 
 - Postman
 
-### Design
-
-- Figma
 
 ### Project Management
 
@@ -317,15 +314,3 @@ Resources required for deployment.
 
 ---
 
-##  Miscellaneous Assets
-
-Additional resources.
-
-- Sample user accounts
-- Demo data
-- Email templates
-- Notification templates
-- Error pages (404, 500)
-- Loading screens
-- Terms & Conditions
-- Privacy Policy
