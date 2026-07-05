@@ -179,13 +179,28 @@ The private messaging workspace where students, teachers, and staff can communic
 
 # Usage
 
-## User Registration
+## 1. User Registration
 1. Fill in the registration form.
 2. Upload JU ID Card.
 3. Submit the request.
 4. Admin approves the registration.
 5. Verify OTP sent to JU email.
 6. Login using User ID and Password.
+## User Login
+1. Enter User ID and Password.
+2. System verifies credentials.
+3. Access is granted.
+4. Use Forgot Password if needed.
+5. Logout after use.
+
+---
+
+## 2. Edit User Profile
+1. Open Edit Profile.
+2. Update nickname, profile picture, About Me, or interest tags.
+3. Preview changes.
+4. Save the profile.
+5. System displays **"Profile updated successfully."**
 
 #  Assets Required
 
