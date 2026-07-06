@@ -202,6 +202,7 @@ The private messaging workspace where students, teachers, and staff can communic
 3. Preview changes.
 4. Save the profile.
 5. System displays **"Profile updated successfully."**
+![Edit User Profile Flow](images/edituserprofile.png)
 
 #  Assets Required
 
