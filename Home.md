@@ -186,6 +186,7 @@ The private messaging workspace where students, teachers, and staff can communic
 4. Admin approves the registration.
 5. Verify OTP sent to JU email.
 6. Login using User ID and Password.
+![Registration Flow](images/reg.png)
 ## User Login
 1. Enter User ID and Password.
 2. System verifies credentials.
