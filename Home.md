@@ -73,7 +73,7 @@ This section describes the layout, key structural components, and UI/UX flows of
 - Required fields
 - Unique email
 - ID Card: JPG/JPEG/PNG, Max 5 MB
-
+![Registration Flow](images/reg.png)
 ---
 
 ## User Login
@@ -88,6 +88,7 @@ This section describes the layout, key structural components, and UI/UX flows of
 - OTP for Password Reset
 - Security alert for unusual login
 ---
+![User Login Flow](images/login.png)
 
 ## 2. Main Dashboard & Home Feed (`DiscussionBoards`)
 
@@ -175,7 +176,7 @@ The private messaging workspace where students, teachers, and staff can communic
 - Max 10 tags
 - Profile picture: JPG/JPEG/PNG, Max 5 MB
 - About Me: Max 500 characters
-
+![Edit User Profile Flow](images/edituserprofile.png)
 
 # Usage
 
@@ -186,14 +187,14 @@ The private messaging workspace where students, teachers, and staff can communic
 4. Admin approves the registration.
 5. Verify OTP sent to JU email.
 6. Login using User ID and Password.
-![Registration Flow](images/reg.png)
+
 ## User Login
 1. Enter User ID and Password.
 2. System verifies credentials.
 3. Access is granted.
 4. Use Forgot Password if needed.
 5. Logout after use.
-![User Login Flow](images/login.png)
+
 ---
 
 ## 2. Edit User Profile
@@ -202,7 +203,7 @@ The private messaging workspace where students, teachers, and staff can communic
 3. Preview changes.
 4. Save the profile.
 5. System displays **"Profile updated successfully."**
-![Edit User Profile Flow](images/edituserprofile.png)
+
 
 #  Assets Required
 
