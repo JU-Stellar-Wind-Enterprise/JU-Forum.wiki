@@ -54,7 +54,7 @@ flowchart TD
     end
 ```
 
-# 🖥️ User Interface (UI) Design & Layouts
+#  User Interface (UI) Design & Layouts
 
 This section describes the layout, key structural components, and UI/UX flows of the **University Discussion Forum**. The interface is built using an **Academic Minimalist** approach to ensure high readability and distraction-free navigation.
 
@@ -120,11 +120,11 @@ The workspace where deep academic and administrative discussions take place in a
 
 Dedicated management panels tailored for elevated roles (`Admins` and `Moderators`) to maintain community decorum.
 
-### 🛡️ Admin User Verification Queue
+###  Admin User Verification Queue
 * **Layout:** A structured data table displaying incoming registrations.
 * **Action Items:** Instant action buttons to `Verify & Set Role` (`Student`, `Teacher`, or `Staff`) based on institutional rosters.
 
-### ⚖️ Moderator Report Command Center
+###  Moderator Report Command Center
 * **Layout:** A split-screen interface displaying reported content on one side and the community guidelines on the other.
 * **Action Items:** Quick-access tools allowing moderators to `Ignore`, `Lock Thread`, `Delete Content`, or <span style="color:#dc3545;">**Suspend User**</span> instantly.
 * **Visual Cues:** High-priority unresolved reports are automatically flagged with an <span style="color:#fd7e14;">**amber alert tag**</span> to ensure immediate attention.
