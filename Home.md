@@ -193,7 +193,7 @@ The private messaging workspace where students, teachers, and staff can communic
 3. Access is granted.
 4. Use Forgot Password if needed.
 5. Logout after use.
-
+![User Login Flow](images/login.png)
 ---
 
 ## 2. Edit User Profile
