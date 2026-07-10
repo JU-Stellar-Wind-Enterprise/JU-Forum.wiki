@@ -1,8 +1,10 @@
-#Typescript Coding Standard
-This page contains the TypeScript Coding Standard document for the JU Forum project.
+## TypeScript Coding Standard
 
+This page provides the **TypeScript Coding Standard** followed in the **JU Forum** project. It outlines the coding conventions, best practices, naming guidelines, formatting rules, and development standards to ensure code consistency, readability, and maintainability across the project.
 
-You can download the coding standard document from the link below:
+### PDF Document
+
+You can download the complete coding standard document below:
 
 [📄 Download TypeScript Coding Standard (PDF)](Coding_Standard_Corrected.pdf)
 
