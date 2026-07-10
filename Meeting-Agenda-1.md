@@ -15,7 +15,7 @@
 
 ---
 
-### **Decisions Made**
+### **Decisions Needed**
 * Choosing the programming language we will use for the project.
 * Choosing the frameworks we will use to build the project.
 
