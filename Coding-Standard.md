@@ -6,12 +6,12 @@ You can download the coding standard document from the link below:
 [📄 Download TypeScript Coding Standard (PDF)](Coding_Standard_Corrected.pdf)
 
 
-# TypeScript Coding Standard
+
  
 *A project-wide reference for consistent, readable, and maintainable TypeScript code.*
 *Enforced automatically through ESLint with typescript-eslint*
  
-**Date:** July 10, 2026
+
  
 ---
  
