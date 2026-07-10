@@ -1,5 +1,6 @@
 
+# Coding Standard
 
-##TypeScript Coding Standard
+## TypeScript Coding Standard
 
-[Download Coding Standard PDF](Coding_Standard.pdf)
+[Download TypeScript Coding Standard (PDF)](Coding_Standard.pdf)
