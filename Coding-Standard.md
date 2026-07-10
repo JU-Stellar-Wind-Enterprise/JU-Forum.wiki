@@ -1,5 +1,3 @@
-# Coding Standard
-
 This page contains the TypeScript Coding Standard document for the JU Forum project.
 
 ## TypeScript Coding Standard
