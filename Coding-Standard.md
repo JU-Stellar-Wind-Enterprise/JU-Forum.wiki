@@ -4,4 +4,4 @@ This page contains the TypeScript Coding Standard document for the JU Forum proj
 
 You can download the coding standard document from the link below:
 
-[📄 Download TypeScript Coding Standard (PDF)](Coding_Standard.pdf)
+[📄 Download TypeScript Coding Standard (PDF)](Coding_Standard_Corrected.pdf)
