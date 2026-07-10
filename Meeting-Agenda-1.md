@@ -24,3 +24,6 @@
 ### **General Items**
 * Assign some team members to look into coding standards. They need to find at least **2 coding standards** for the project.
 * Assign other team members to look into **source code documentation tools**.
+
+### **Attachments**
+* [Download Meeting Agenda 1 (PDF)](https://github.com/user-attachments/files/29889945/Meeting.Agenda.1.pdf)
