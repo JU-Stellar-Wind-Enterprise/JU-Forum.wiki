@@ -33,4 +33,4 @@
 ---
 
 ### **Attachments**
-* 📄 [Download Meeting Agenda 1 (PDF)](https://github.com/user-attachments/files/29889945/Meeting.Agenda.1.pdf)
+* 📄 [Meeting_Minutes_1.pdf](https://github.com/user-attachments/files/29890226/Meeting_Minutes_1.pdf)
