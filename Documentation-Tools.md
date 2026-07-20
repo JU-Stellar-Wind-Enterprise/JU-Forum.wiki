@@ -43,6 +43,7 @@ In large TypeScript projects, there may be many classes, interfaces, functions, 
 - Helps new developers learn the project quickly.
 - Improves collaboration among team members.
 - Keeps documentation consistent with the latest code.
+-Helps understand if anyone join new 
 ---
  
 ## 3. TypeDoc
