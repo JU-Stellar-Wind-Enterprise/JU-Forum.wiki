@@ -1,0 +1,1 @@
+Link of SRS: [swe_SRS.pdf](https://github.com/user-attachments/files/30182207/swe_SRS.pdf)
