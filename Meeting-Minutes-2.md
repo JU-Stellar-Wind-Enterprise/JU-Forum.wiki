@@ -27,3 +27,5 @@
 | ID | Action / Task | Allocated To | Deadline |
 | :--- | :--- | :--- | :--- |
 | **Action-1** | Research architectural patterns. Each member should come up with at least 1 architectural pattern fit for our project. | JM, MM, ST, AK, RI, OB | 22/07/2026 |
+
+Link- [Meeting  Minutes 2.pdf](https://github.com/user-attachments/files/30212921/Meeting.Minutes.2.pdf)
