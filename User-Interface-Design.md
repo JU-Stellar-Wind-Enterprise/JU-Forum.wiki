@@ -1,11 +1,11 @@
 ## Login Screen
 
-![UI1](images/UI1.png)
+![Login Screen](UI1.jpg)
 
 ## Registration Screen
 
-![UI2](images/UI2.png)
+![Registration Screen](UI2.jpg)
 
 ## Home Screen
 
-![UI3](images/UI3.png)
+![Home Screen](UI3.jpg)
