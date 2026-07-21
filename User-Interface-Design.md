@@ -1,13 +1,11 @@
-## User Interface Design
-
-### Login Screen
+## Login Screen
 
 ![UI1](UI1.png)
 
-### Registration Screen
+## Registration Screen
 
 ![UI2](UI2.png)
 
-### Home Screen
+## Home Screen
 
 ![UI3](UI3.png)
