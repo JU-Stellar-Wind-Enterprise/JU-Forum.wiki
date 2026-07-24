@@ -73,7 +73,7 @@ This section describes the layout, key structural components, and UI/UX flows of
 - Required fields
 - Unique email
 - ID Card: JPG/JPEG/PNG, Max 5 MB
-![Registration Flow](images/reg.png)
+
 ---
 
 ## User Login
@@ -88,7 +88,7 @@ This section describes the layout, key structural components, and UI/UX flows of
 - OTP for Password Reset
 - Security alert for unusual login
 ---
-![User Login Flow](images/login.png)
+
 
 ## 2. Main Dashboard & Home Feed (`DiscussionBoards`)
 
@@ -176,7 +176,7 @@ The private messaging workspace where students, teachers, and staff can communic
 - Max 10 tags
 - Profile picture: JPG/JPEG/PNG, Max 5 MB
 - About Me: Max 500 characters
-![Edit User Profile Flow](images/edituserprofile.png)
+
 
 # Usage
 
