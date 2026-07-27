@@ -90,7 +90,7 @@ The Edit Profile page allows authenticated users to personalize and update their
 - Save Changes
 - Cancel
 
-![Edit Profile](edit)
+![Edit Profile](edit.png)
 
 
 
