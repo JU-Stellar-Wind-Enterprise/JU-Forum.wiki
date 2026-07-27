@@ -4,7 +4,7 @@
 
 This page presents the graphical user interface (GUI) mockups of the JU Forum System. The mockups illustrate the primary authentication and profile management workflow designed for students and faculty members of Jahangirnagar University.
 
----
+
 
 # Login Page
 
@@ -97,13 +97,3 @@ The Edit Profile page allows authenticated users to personalize and update their
 
 
 
-# Design Guidelines
-
-The user interface follows a clean and minimal desktop-style layout with emphasis on usability and consistency.
-
-
----
-
-# Summary
-
-These UI mockups represent the initial graphical design of the JU Forum System. They serve as a visual reference for the implementation phase and demonstrate the complete user authentication and profile management workflow.
