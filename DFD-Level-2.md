@@ -20,4 +20,6 @@ DFD Level 2.10 and 2.11 : Edit And View Profile
 <img width="732" height="482" alt="2 10 and 2 11 drawio" src="https://github.com/user-attachments/assets/03a2f793-28b3-4b4e-921e-097a6b6e229e" />
 DFD Level 2.12 : Subforum Creation
 <img width="742" height="572" alt="2 12 Subforum Creation drawio" src="https://github.com/user-attachments/assets/ea662c13-0477-4a98-afc3-801739d7de3c" />
+DFD Level 2.12 : Announcement
+<img width="742" height="392" alt="announcement drawio" src="https://github.com/user-attachments/assets/04ab0b9d-59cc-49ab-91dc-96186526449c" />
 
