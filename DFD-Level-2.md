@@ -104,8 +104,102 @@ A **Level 2 Data Flow Diagram (DFD)** expands **Process 1.0: User Registration**
 ---
 DFD Level 2.2 : Admin dashboard
 <img width="821" height="571" alt="2 1 Admin Dash Board drawio" src="https://github.com/user-attachments/assets/8943e6ae-ff61-437c-9ba0-cf643b825db6" />
-DFD Level 2.3 : User Log
+
+# Level 2 DFD for Process 3.0 – User Login
 <img width="781" height="600" alt="2 3 User Log in drawio" src="https://github.com/user-attachments/assets/d69feb3f-99fa-43d0-bb68-f2b4c12c9ee5" />
+## Overview
+
+A **Level 2 Data Flow Diagram (DFD)** expands **Process 3.0: User Login** from the Level 1 DFD by showing the internal subprocesses, data flows, external entities, and data stores involved in the login process.
+
+---
+
+## Core Components
+
+### External Entity
+
+- **Registered User** (Yellow Box)
+  - A user who already has an account and wants to log into the system.
+
+### Processes
+
+- **3.1 Capture Login Credentials**
+- **3.2 Validate Credentials**
+- **3.3 Fetch User Profile**
+- **3.4 Grant Session Access**
+
+### Data Stores
+
+- **D1 Users** (Red Box)
+  - Stores registered user accounts and login credentials.
+
+- **D3 Profiles** (Red Box)
+  - Stores user profile information and account details.
+
+---
+
+# Step-by-Step Data Flow
+
+## 3.1 Capture Login Credentials
+
+### Input
+
+- Receives login credentials (such as email/username and password) from the **Registered User**.
+
+### Processing
+
+- Captures the submitted login information.
+
+### Output
+
+- Sends **Raw Login Data** to **Process 3.2 – Validate Credentials**.
+
+---
+
+## 3.2 Validate Credentials
+
+### Validation
+
+- Verifies the submitted credentials by checking records in **D1 Users** using **Lookup Credentials**.
+
+### Failure Path
+
+- If the credentials are incorrect:
+  - Sends **Invalid Login Credentials** back to the **Registered User**.
+
+### Success Path
+
+- If the credentials are valid:
+  - Sends **Valid User ID** to **Process 3.3 – Fetch User Profile**.
+
+---
+
+## 3.3 Fetch User Profile
+
+### Retrieval
+
+- Retrieves the user's profile information from **D3 Profiles** using **Retrieve Profile**.
+
+### Processing
+
+- Loads the user's account and profile details.
+
+### Output
+
+- Sends **Profile Data** to **Process 3.4 – Grant Session Access**.
+
+---
+
+## 3.4 Grant Session Access
+
+### Session Creation
+
+- Creates an authenticated user session.
+- Generates a secure **Session Token** for the logged-in user.
+
+### Confirmation
+
+- Sends the **Session Token** to the **Registered User**, granting access to the application.
+
 DFD Level 2.4 : New Feed
 <img width="781" height="600" alt="2 4 New feed drawio" src="https://github.com/user-attachments/assets/c65d6e77-a345-4d47-93f4-91091af417f6" />
 DFD Level 2.5 : Create Post
