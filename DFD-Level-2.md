@@ -212,8 +212,84 @@ DFD Level 2.8 : Create Poll
 <img width="702" height="492" alt="2 8 Create Poll drawio" src="https://github.com/user-attachments/assets/f9f8c32b-4e51-468d-ba38-e64ebd786aae" />
 DFD Level 2.9: Voting System
 <img width="792" height="482" alt="2 9 Voting System drawio" src="https://github.com/user-attachments/assets/5a59695d-4d29-4eed-86c6-8abc67da2c02" />
-DFD Level 2.10 and 2.11 : Edit And View Profile
+# Level 2 DFD for Processes 2.10 & 2.11 – Edit and View Profile
 <img width="732" height="482" alt="2 10 and 2 11 drawio" src="https://github.com/user-attachments/assets/03a2f793-28b3-4b4e-921e-097a6b6e229e" />
+## Overview
+
+A **Level 2 Data Flow Diagram (DFD)** expands **Processes 2.10 & 2.11: Edit and View Profile** from the Level 1 DFD by illustrating the internal subprocesses, data flows, external entities, and data stores involved in viewing and updating a user's profile.
+
+---
+
+## Core Components
+
+### External Entity
+
+- **Registered User** (Yellow Box)
+  - A user who can view and update their personal profile information.
+
+### Processes
+
+- **10.1 / 11.1 Fetch & Display Profile (View)**
+- **10.2 Input Profile Updates (Edit)**
+- **10.3 Save Profile Changes**
+
+### Data Store
+
+- **D3 Profiles** (Red Box)
+  - Stores user profile information and profile updates.
+
+---
+
+# Step-by-Step Data Flow
+
+## 10.1 / 11.1 Fetch & Display Profile (View)
+
+### Request
+
+- Receives a profile view request from the **Registered User**.
+
+### Retrieval
+
+- Retrieves **Profile Data** from **D3 Profiles**.
+
+### Display
+
+- Displays the retrieved profile information to the **Registered User**.
+
+---
+
+## 10.2 Input Profile Updates (Edit)
+
+### Input
+
+- Receives **Profile Updates** from the **Registered User**.
+
+### Processing
+
+- Captures and prepares the updated profile information.
+
+### Output
+
+- Sends **Updated Info** to **Process 10.3 – Save Profile Changes**.
+
+---
+
+## 10.3 Save Profile Changes
+
+### Update
+
+- Receives the updated profile information from **Process 10.2**.
+
+### Storage
+
+- Saves the updated information to **D3 Profiles** using **Save Changes**.
+
+### Confirmation
+
+- Sends a **Success Status** back to the **Registered User**, confirming that the profile has been updated successfully.
+
+---
+
 DFD Level 2.12 : Subforum Creation
 <img width="742" height="572" alt="2 12 Subforum Creation drawio" src="https://github.com/user-attachments/assets/ea662c13-0477-4a98-afc3-801739d7de3c" />
 DFD Level 2.12 : Announcement
