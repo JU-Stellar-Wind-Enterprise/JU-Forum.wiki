@@ -1,5 +1,8 @@
 # Level 2 DFD for Process 1.0 – User Registration
 
+
+<img width="781" height="619" alt="Level 2 1 User Registration drawio" src="https://github.com/user-attachments/assets/284af8ac-bca2-4150-9154-cd050b68eaeb" />
+
 ## Overview
 
 A **Level 2 Data Flow Diagram (DFD)** expands **Process 1.0: User Registration** from the Level 1 DFD by showing the internal subprocesses, data flows, external entities, and data stores involved in the registration process.
@@ -99,7 +102,6 @@ A **Level 2 Data Flow Diagram (DFD)** expands **Process 1.0: User Registration**
 - Sends **Registration Confirmation** to the **Unregistered User**, indicating that the registration process has been completed successfully.
 
 ---
-<img width="781" height="619" alt="Level 2 1 User Registration drawio" src="https://github.com/user-attachments/assets/284af8ac-bca2-4150-9154-cd050b68eaeb" />
 DFD Level 2.2 : Admin dashboard
 <img width="821" height="571" alt="2 1 Admin Dash Board drawio" src="https://github.com/user-attachments/assets/8943e6ae-ff61-437c-9ba0-cf643b825db6" />
 DFD Level 2.3 : User Log
