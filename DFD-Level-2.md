@@ -1,4 +1,104 @@
-DFD Level 2.1 : User Registration
+# Level 2 DFD for Process 1.0 – User Registration
+
+## Overview
+
+A **Level 2 Data Flow Diagram (DFD)** expands **Process 1.0: User Registration** from the Level 1 DFD by showing the internal subprocesses, data flows, external entities, and data stores involved in the registration process.
+
+---
+
+## Core Components
+
+### External Entity
+
+- **Unregistered User** (Yellow Box)
+  - The user who is attempting to create a new account.
+
+### Processes
+
+- **1.1 Validate Registration Form**
+- **1.2 Check Existing User**
+- **1.3 Store Registration Request**
+- **1.4 Provision User Account**
+
+### Data Stores
+
+- **D1 Users** (Red Box)
+  - Stores active user accounts and profile information.
+
+- **D2 Registration** (Red Box)
+  - Stores registration requests and registration logs.
+
+---
+
+# Step-by-Step Data Flow
+
+## 1.1 Validate Registration Form
+
+### Input
+
+- Receives registration details from the **Unregistered User**.
+
+### Validation
+
+- Checks whether all required fields are completed.
+- Validates email format, password rules, and input correctness.
+
+### Failure Path
+
+- If validation fails:
+  - Sends **Invalid Data** back to the **Unregistered User** for correction.
+
+### Success Path
+
+- If validation succeeds:
+  - Sends **Validated Data** to **Process 1.2 – Check Existing User**.
+
+---
+
+## 1.2 Check Existing User
+
+### Lookup
+
+- Reads records from **D1 Users** using **Lookup User Record**.
+- Verifies whether the email or username already exists.
+
+### Duplicate Path
+
+- If a matching account is found:
+  - Sends **Duplicate Found** notification to the **Unregistered User**.
+
+### Success Path
+
+- If no duplicate exists:
+  - Sends **Unique Registration Data** to **Process 1.3 – Store Registration Request**.
+
+---
+
+## 1.3 Store Registration Request
+
+### Storage
+
+- Saves the registration request into **D2 Registration** using **Store Request**.
+
+### Forwarding
+
+- After successful storage:
+  - Sends **Confirmed Request** to **Process 1.4 – Provision User Account**.
+
+---
+
+## 1.4 Provision User Account
+
+### Account Creation
+
+- Creates the new user account.
+- Stores the user information in **D1 Users** using **Provision User**.
+
+### Confirmation
+
+- Sends **Registration Confirmation** to the **Unregistered User**, indicating that the registration process has been completed successfully.
+
+---
 <img width="781" height="619" alt="Level 2 1 User Registration drawio" src="https://github.com/user-attachments/assets/284af8ac-bca2-4150-9154-cd050b68eaeb" />
 DFD Level 2.2 : Admin dashboard
 <img width="821" height="571" alt="2 1 Admin Dash Board drawio" src="https://github.com/user-attachments/assets/8943e6ae-ff61-437c-9ba0-cf643b825db6" />
