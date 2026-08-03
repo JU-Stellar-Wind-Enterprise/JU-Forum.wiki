@@ -1,14 +1,6 @@
-# Architecture Specification
+# 3-Layered Architecture (UI, BLL, DAL)
 
-**Project Title:** JU Forum
-
-**Selected Architecture:** Traditional 3-Layered Architecture (UI, BLL, DAL)
-
-**Tech Stack:** Next.js, TypeScript, Prisma ORM, PostgreSQL
-
----
-
-## 1. Executive Summary & Context
+## 1. Introduction
 
 This document outlines the architectural specification for the **JU Forum** application. The project requires a clean separation of concerns to enable parallel development across team members with varying experience levels..
 
@@ -16,7 +8,7 @@ We have selected a **3-Layered Architecture**. This pattern provides clear bound
 
 ---
 
-## 2. Framework-Independent 3-Layered Pattern
+## 2. 3-Layered Architecture
 
 The 3-Layered Architecture organizes a software system into three distinct horizontal tiers. Each tier has a single, strictly defined responsibility within the system lifecycle.
 
