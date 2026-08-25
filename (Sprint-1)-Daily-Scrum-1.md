@@ -2,7 +2,7 @@
 24-Aug-2026, 1:00 PM, CSE-103
 
 ## Editor
-Md Robiul Islam
+Abdul Kaium
 
 ## Frequency and Meeting Length
 After 2 days, 30 minutes
