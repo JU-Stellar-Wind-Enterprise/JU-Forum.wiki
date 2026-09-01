@@ -1,4 +1,4 @@
-# Meeting Minutes 3
+
 
 ## Date, Location and Time
 27-July-2026, CSE-103, 1:00 PM - 1:30 PM
