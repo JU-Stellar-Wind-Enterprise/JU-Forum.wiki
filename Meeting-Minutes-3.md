@@ -7,19 +7,19 @@
 
 ---
 
-### Decisions[cite: 2]
-* The 3-Layer Architecture has been selected for the JU Forum project[cite: 2].
-* The three layers will be:[cite: 2]
-  * **Presentation Layer:** Handles the user interface and user interactions[cite: 2].
-  * **Business Logic Layer:** Handles application logic and business rules[cite: 2].
-  * **Data Access Layer:** Handles database operations and data access[cite: 2].
-* The project folder structure will be organized according to the selected 3-Layer Architecture[cite: 2].
-* The team agreed to maintain a clear separation of responsibilities among the three layers[cite: 2].
-* The selected architecture will be followed consistently during feature development[cite: 2].
+### Decisions
+* The 3-Layer Architecture has been selected for the JU Forum project.
+* The three layers will be:
+  * **Presentation Layer:** Handles the user interface and user interactions.
+  * **Business Logic Layer:** Handles application logic and business rules.
+  * **Data Access Layer:** Handles database operations and data access.
+* The project folder structure will be organized according to the selected 3-Layer Architecture.
+* The team agreed to maintain a clear separation of responsibilities among the three layers.
+* The selected architecture will be followed consistently during feature development.
 
 ---
 
-### Actions[cite: 2]
+### Actions
 
 | Action | Member | Deadline |
 | :--- | :--- | :--- |
