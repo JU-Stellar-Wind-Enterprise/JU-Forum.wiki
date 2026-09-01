@@ -1,4 +1,4 @@
-# Sprint 1 Planning
+
 
 ## Date, Location and Time
 22-Aug-2026, CSE-201, 1:00 PM - 1:30 PM
