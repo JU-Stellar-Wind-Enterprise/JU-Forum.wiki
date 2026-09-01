@@ -1,7 +1,7 @@
 # Meeting Minutes 3
 
 ## Date, Location and Time
-27-Jun-2026, CSE-103, 1:00 PM - 1:30 PM
+27-July-2026, CSE-103, 1:00 PM - 1:30 PM
 
 ## Attendees
 Abdul Kaium, Md Robiul Islam, Jannatul Mawa, Sabia Akter, Trisha, Orthita Biswas, Mariam Mahajabin
