@@ -11,7 +11,7 @@ After 2 days, 30 minutes
 | Member | What did you work on the previous days | What will you do next | Any blockers |
 | - | - | - | - |
 | Abdul Kaium | Created Next.js project, set up TopTracker for time tracking, created CONTRIBUTING.md | Set up Prisma and seed database | |
-| Md Robiul Islam | Cloned and set up project locally, joined TopTracker project, analyzed SRS | Implement upvote and downvote |  |
+| Md Robiul Islam | Cloned and set up project locally, joined TopTracker project, analyzed SRS | Implement admin dashboard |  |
 | Jannatul Mawa | Cloned and set up project locally, joined TopTracker project, analyzed SRS | Implement post creation |  |
 | Sabia Akter Trisha | Cloned and set up project locally, joined TopTracker project, analyzed SRS | Implement announcement creation |  |
 | Orthita Biswas | Cloned and set up project locally, joined TopTracker project, analyzed SRS | Implement registration & login |  |
