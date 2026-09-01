@@ -1,7 +1,7 @@
 ## Meeting Agenda 3
 
 **Date/Location/Time:** 20-07-2026, CSE-103, 12.00 p.m  
-**Attendees:** Abdul Kaium, Md Robiul Islam, Jannatul Mawa, Sabia Akter Trisha, Orthita Biswas, Mariam Mahajabin  
+**Attendes:** Abdul Kaium, Md Robiul Islam, Jannatul Mawa, Sabia Akter Trisha, Orthita Biswas, Mariam Mahajabin  
 
 ---
 
