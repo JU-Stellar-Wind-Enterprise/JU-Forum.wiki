@@ -1,9 +1,9 @@
-## Meeting Minutes 3[cite: 2]
+## Meeting Minutes 3
 
-**Date/Location/Time:** 27-06-2027, CSE-103, 1:00 PM - 1:30 PM[cite: 2]  
-**Attendees:** Abdul Kaium (AK), Md Robiul Islam (RI), Jannatul Mawa (JM), Sabia Akter (SA), Trisha (ST), Orthita Biswas (OB), Mariam Mahajabin (MM)[cite: 2]  
-**Meeting Chair:** Abdul Kaium (AK)[cite: 2]  
-**Meeting Minutes Recorder:** Jannatul Mawa (JM)[cite: 2]  
+**Date/Location/Time:** 27-06-2027, CSE-103, 1:00 PM - 1:30 PM 
+**Attendees:** Abdul Kaium (AK), Md Robiul Islam (RI), Jannatul Mawa (JM), Sabia Akter (SA), Trisha (ST), Orthita Biswas (OB), Mariam Mahajabin (MM) 
+**Meeting Chair:** Abdul Kaium (AK)  
+**Meeting Minutes Recorder:** Jannatul Mawa (JM)  
 
 ---
 
