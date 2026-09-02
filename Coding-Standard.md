@@ -1,37 +1,22 @@
-## TypeScript Coding Standard
+# JU Forum TypeScript Coding Standard
 
-This page provides the **TypeScript Coding Standard** followed in the **JU Forum** project. It outlines the coding conventions, best practices, naming guidelines, formatting rules, and development standards to ensure code consistency, readability, and maintainability across the project.
+This document defines the official **TypeScript Coding Standard** for the **JU Forum** project. It outlines coding conventions, naming guidelines, formatting rules, type safety practices, and development standards to ensure code consistency, readability, and maintainability across the team.
 
-### PDF Document
-
-You can download the complete coding standard document below:
-
-[📄 Download TypeScript Coding Standard (PDF)](Coding_Standard_Corrected.pdf)
-
-
-
- 
-*A project-wide reference for consistent, readable, and maintainable TypeScript code.*
-*Enforced automatically through ESLint with typescript-eslint*
- 
-
- 
 ---
- 
+
 ## Table of Contents
- 
+
 - [Introduction](#introduction)
 - [1. Naming Conventions](#1-naming-conventions)
   - [1.1 Variables and Functions](#11-variables-and-functions)
   - [1.2 Constants](#12-constants)
-  - [1.3 Classes, Interfaces, Enums, and Type Aliases](#13-classes-interfaces-enums-and-type-aliases)
-  - [1.4 Private Members](#14-private-members)
-  - [1.5 Boolean Variables](#15-boolean-variables)
-  - [1.6 File Names](#16-file-names)
+  - [1.3 Types, Interfaces, and Enums](#13-types-interfaces-and-enums)
+  - [1.4 Boolean Variables](#14-boolean-variables)
+  - [1.5 File and Directory Names](#15-file-and-directory-names)
 - [2. Type Safety](#2-type-safety)
-  - [2.1 Always Specify Types](#21-always-specify-types)
-- [3. Variable Declaration](#3-variable-declaration)
-- [4. Layout Conventions](#4-layout-conventions)
+  - [2.1 Explicit Typing and Prohibiting `any`](#21-explicit-typing-and-prohibiting-any)
+- [3. Variable Declarations](#3-variable-declarations)
+- [4. Layout and Formatting Conventions](#4-layout-and-formatting-conventions)
   - [4.1 Indentation](#41-indentation)
   - [4.2 Line Length](#42-line-length)
   - [4.3 Semicolons](#43-semicolons)
@@ -39,664 +24,597 @@ You can download the complete coding standard document below:
   - [4.5 Spacing](#45-spacing)
   - [4.6 Blank Lines](#46-blank-lines)
   - [4.7 Quotes and Template Literals](#47-quotes-and-template-literals)
-- [5. Member Order](#5-member-order)
-- [6. Comments](#6-comments)
-  - [6.1 Single-line Comments](#61-single-line-comments)
-  - [6.2 Multi-line Comments](#62-multi-line-comments)
-  - [6.3 JSDoc Comments](#63-jsdoc-comments)
-- [7. Function Design](#7-function-design)
-- [8. Error Handling](#8-error-handling)
-- [9. Equality](#9-equality)
-- [10. Imports](#10-imports)
+- [5. Comments and Documentation](#5-comments-and-documentation)
+  - [5.1 Single-line Comments](#51-single-line-comments)
+  - [5.2 Multi-line Comments](#52-multi-line-comments)
+  - [5.3 TSDoc Comments](#53-tsdoc-comments)
+- [6. Function Design](#6-function-design)
+  - [6.1 Small and Focused Functions](#61-small-and-focused-functions)
+  - [6.2 Arrow Functions for Callbacks](#62-arrow-functions-for-callbacks)
+- [7. Error Handling](#7-error-handling)
+- [8. Equality](#8-equality)
+- [9. Imports and Module Management](#9-imports-and-module-management)
+  - [9.1 Import Organization](#91-import-organization)
+  - [9.2 Path Aliases](#92-path-aliases)
 - [Standard-to-Reference Mapping](#standard-to-reference-mapping)
 - [References](#references)
+
 ---
- 
+
 ## Introduction
- 
-This document defines the TypeScript coding standard for this project. All developers must follow these rules to ensure code that is consistent, readable, and maintainable. The rules are enforced automatically through ESLint with typescript-eslint.
- 
+
+This document provides a unified reference for writing TypeScript code in the JU Forum project. All contributors must follow these rules to ensure that the codebase remains clean, predictable, and easy to maintain. Code formatting and linting rules are enforced via **Biome**.
+
 ---
- 
+
 ## 1. Naming Conventions
- 
+
 ### 1.1 Variables and Functions
- 
-Use camelCase for all variable and function names. Function names must start with a verb to clearly define the action being performed.
- 
-**ESLint Rule:** `@typescript-eslint/naming-convention`, `camelcase`
- 
+
+Use `camelCase` for all variable and function names. Function names must start with an active verb to clearly indicate the action being performed.
+
 ✅ **Do**
 ```typescript
-let userName = 'JohnDoe';
+let userName = "JohnDoe";
 let itemCount = 0;
- 
-function getUserData() {
+
+function getUserData(id: string) {
   // function body
 }
- 
-function calculateTotal() {
-  // function body
+
+function calculateTotal(price: number, quantity: number): number {
+  return price * quantity;
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
-let UserName = 'JohnDoe';       // uppercase
-let item_count = 0;             // underscore
- 
-function get_user_data() {      // underscore style
+let UserName = "JohnDoe";       // Starts with uppercase
+let item_count = 0;             // Uses snake_case
+
+function get_user_data() {      // Uses snake_case
 }
- 
-function Data() {                // no verb
+
+function Data() {               // Missing active verb and uses PascalCase
 }
 ```
- 
+
 ### 1.2 Constants
- 
-Use UPPERCASE with underscores for application-wide constant values. This clearly distinguishes constants from regular variables.
- 
-**ESLint Rule:** `@typescript-eslint/naming-convention`
- 
+
+Use `UPPER_SNAKE_CASE` for global, module-level, or application-wide constant values. Use standard `camelCase` for local immutable block variables.
+
 ✅ **Do**
 ```typescript
-const MAX_RETRY = 3;
-const API_URL = 'https://api.example.com';
-const MAX_LIMIT = 100;
+const MAX_LOGIN_ATTEMPTS = 5;
+const DEFAULT_PAGE_SIZE = 20;
+const SESSION_COOKIE = "ju_forum_session";
 ```
- 
+
 ❌ **Don't**
 ```typescript
-const MaxLimit = 100;                       // not uppercase
-const apiUrl = 'https://api.example.com';   // not uppercase
+const maxLoginAttempts = 5;     // Global constant not uppercase
+const Max_Limit = 100;          // Mixed casing
 ```
- 
-### 1.3 Classes, Interfaces, Enums, and Type Aliases
- 
-All class names, interface names, enums, and type aliases must use PascalCase. This visually differentiates types from values.
- 
-**ESLint Rule:** `new-cap`, `@typescript-eslint/naming-convention`
- 
+
+### 1.3 Types, Interfaces, and Enums
+
+All type aliases, interface names, and enum declarations must use `PascalCase`. Do not prefix interface names with `I`.
+
 ✅ **Do**
 ```typescript
-class UserProfile {}
-interface StudentInfo {}
-enum UserRole {}
-type StudentID = number;
-```
- 
-❌ **Don't**
-```typescript
-class userProfile {}        // lowercase start
-interface student_info {}   // underscore
-enum userRole {}            // camelCase
-type studentId = number;    // camelCase
-```
- 
-### 1.4 Private Members
- 
-Prefix private variables and methods with an underscore (`_`). This immediately signals to other developers that a member is internal and should not be accessed externally.
- 
-**ESLint Rule:** `no-underscore-dangle`
- 
-✅ **Do**
-```typescript
-class User {
-  constructor() {
-    this._password = 'secret';
-  }
- 
-  _validatePassword() {
-    // private method
-  }
+interface UserProfile {
+  id: string;
+  name: string;
+}
+
+type AuthResult = {
+  success: boolean;
+  message?: string;
+};
+
+enum UserRole {
+  STUDENT,
+  FACULTY,
+  STAFF,
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
-class User {
-  constructor() {
-    this.password = 'secret';   // missing _
-  }
- 
-  validatePassword() {          // missing _
-  }
-}
+interface IUserProfile {}       // Hungarian notation ('I' prefix)
+type auth_result = {};          // Uses snake_case
+enum userRole {}                // Uses camelCase
 ```
- 
-### 1.5 Boolean Variables
- 
-Boolean variable names must start with `is`, `has`, or `should`. This makes the purpose immediately clear and reads like a natural question.
- 
-**ESLint Rule:** `@typescript-eslint/naming-convention`
- 
+
+### 1.4 Boolean Variables
+
+Boolean variables and properties must begin with a descriptive prefix such as `is`, `has`, `should`, or `can` so they read naturally as a true/false condition.
+
 ✅ **Do**
 ```typescript
 let isActive = true;
 let hasPermission = false;
-let shouldRefresh = true;
+let shouldRedirect = true;
+let canEdit = false;
 ```
- 
+
 ❌ **Don't**
 ```typescript
-let active = true;      // no prefix
-let permission = false; // ambiguous
-let a = true;            // meaningless
+let active = true;              // Missing boolean prefix
+let permission = false;         // Ambiguous
+let flag = true;                // Meaningless name
 ```
- 
-### 1.6 File Names
- 
-File names must use kebab-case. Each file should contain one major class or module.
- 
+
+### 1.5 File and Directory Names
+
+Files and directories must follow uniform naming patterns based on their role in the project:
+- **React Components:** `PascalCase.tsx`
+- **Server Actions:** `[feature].actions.ts`
+- **Domain Services:** `[feature].service.ts`
+- **Repositories:** `[model].repository.ts`
+- **General Utilities / Types:** `camelCase.ts` or `kebab-case.ts`
+- **Route Folders:** `kebab-case/`
+
 ✅ **Do**
 ```
-student.service.ts
-student.controller.ts
-user-profile.model.ts
+src/components/auth/LoginForm.tsx
+src/actions/auth.actions.ts
+src/services/auth.service.ts
+src/repositories/user.repository.ts
+src/app/verify-otp/page.tsx
 ```
- 
+
 ❌ **Don't**
 ```
-StudentService.ts     // PascalCase
-student_service.ts    // snake_case
-studentservice.ts     // no separation
+src/components/auth/login_form.tsx       // Components must use PascalCase
+src/services/AuthService.ts             // Services must use [feature].service.ts
+src/repositories/user_repository.ts     // Avoid snake_case
 ```
- 
+
 ---
- 
+
 ## 2. Type Safety
- 
-### 2.1 Always Specify Types
- 
-Always specify types for function parameters and return values. Avoid using `any`. Use `unknown` when the type is uncertain.
- 
-**ESLint Rule:** `@typescript-eslint/no-explicit-any`, `@typescript-eslint/explicit-function-return-type`
- 
+
+### 2.1 Explicit Typing and Prohibiting `any`
+
+Specify types for function parameters, return values, and complex objects. **The use of `any` is strictly prohibited.** Use `unknown` when handling untrusted data and narrow the type before use.
+
 ✅ **Do**
 ```typescript
-function add(a: number, b: number): number {
-  return a + b;
+function calculateDiscount(price: number, percentage: number): number {
+  return price - (price * percentage) / 100;
 }
- 
-let value: unknown;
-const name: string = "Alice";
+
+function parseInput(value: unknown): string {
+  if (typeof value === "string") {
+    return value.trim();
+  }
+  return "";
+}
 ```
- 
+
 ❌ **Don't**
 ```typescript
-function add(a: any, b: any) {
-  return a + b;
+function calculateDiscount(price: any, percentage: any): any {
+  return price - (price * percentage) / 100;
 }
- 
-let value: any;         // avoid any
-const name = "Alice";   // ok if obvious
+
+let data: any;                  // Avoid any
 ```
- 
+
 ---
- 
-## 3. Variable Declaration
- 
-Prefer `const`. Use `let` only when reassignment is required. Never use `var`.
- 
-**ESLint Rule:** `prefer-const`, `no-var`
- 
+
+## 3. Variable Declarations
+
+Use `const` by default for all variable declarations. Use `let` only when the variable's value needs to be reassigned. Never use `var`.
+
 ✅ **Do**
 ```typescript
-const taxRate = 0.15; // never changes
-let count = 0;        // will be reassigned
-count++;
+const taxRate = 0.15;           // Immutable value
+let attemptCount = 0;           // Will be reassigned
+attemptCount++;
 ```
- 
+
 ❌ **Don't**
 ```typescript
-var taxRate = 0.15;   // function-scoped
-var count = 0;        // avoid var
-count++;
+var taxRate = 0.15;             // Function-scoped var
+var count = 0;                  // Never use var
 ```
- 
+
 ---
- 
-## 4. Layout Conventions
- 
+
+## 4. Layout and Formatting Conventions
+
 ### 4.1 Indentation
- 
-Use exactly 2 spaces for indentation. Never mix tabs and spaces. Never use 4 spaces.
- 
-**ESLint Rule:** `indent`
- 
+
+Use exactly **2 spaces** for indentation. Never use tabs.
+
 ✅ **Do**
 ```typescript
-function fetchData() {
-  if (true) {
-    console.log('2 spaces');
+function processItems(items: string[]) {
+  if (items.length > 0) {
+    console.log("Items found");
   }
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
-function fetchData() {
-    if (true) {
-        console.log('4 spaces');
+function processItems(items: string[]) {
+    if (items.length > 0) {
+        console.log("4 spaces used");
     }
 }
 ```
- 
+
 ### 4.2 Line Length
- 
-Limit all lines to a maximum of 100 characters. Break long lines at logical points.
- 
-**ESLint Rule:** `max-len`
- 
+
+Limit lines to a maximum of **100 characters**. Break long statements or argument lists across multiple lines at logical points.
+
 ✅ **Do**
 ```typescript
-const userData = fetchUserData(
+const userRecord = await findUserRecord(
   userId,
-  includeAddress,
-  includePreferences
+  includeProfile,
+  includePermissions
 );
 ```
- 
+
 ❌ **Don't**
 ```typescript
-const userData = fetchUserData(userId, includeAddress, includePreferences, additionalParam);
+const userRecord = await findUserRecord(userId, includeProfile, includePermissions, additionalFilterOptions);
 ```
- 
+
 ### 4.3 Semicolons
- 
+
 Always end statements with semicolons. This prevents Automatic Semicolon Insertion (ASI) issues.
- 
-**ESLint Rule:** `semi`
- 
+
 ✅ **Do**
 ```typescript
-let total = 0;
- 
-function calculate(): void {
-  // function body
+const total = 100;
+
+function reset(): void {
+  // body
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
-let total = 0                  // missing semicolon
- 
-function calculate(): void {
-  // function body
-}                                // missing semicolon
+const total = 100              // Missing semicolon
+
+function reset(): void {
+  // body
+}                              // Missing semicolon
 ```
- 
+
 ### 4.4 Braces
- 
-Place the opening brace on the same line as the statement. Always use braces, even for single-line blocks.
- 
-**ESLint Rule:** `brace-style`, `curly`
- 
+
+Place the opening brace on the same line as the statement. Always use curly braces for code blocks, including single-line statements.
+
 ✅ **Do**
 ```typescript
-for (let i = 0; i < 5; i++) {
-  console.log(i);
-}
- 
 if (isValid) {
   proceed();
 } else {
   halt();
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
-function sayHello(name: string)
+if (isValid)
 {
-  console.log(name);
+  proceed();
 }
- 
-if (isValid) proceed();
+
+if (isValid) proceed();         // Omitted curly braces
 ```
- 
+
 ### 4.5 Spacing
- 
-Place spaces around all operators (`+`, `-`, `=`, `===`, etc.) and after commas in function arguments and arrays.
- 
-**ESLint Rule:** `space-infix-ops`, `comma-spacing`, `key-spacing`
- 
+
+Place spaces around all operators (`+`, `-`, `=`, `===`, `=>`) and after commas in parameter lists and arrays.
+
 ✅ **Do**
 ```typescript
-let sum = a + b;
- 
+const sum = a + b;
+
 function multiply(x: number, y: number) {
   return x * y;
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
-let sum=a+b; // no spaces
- 
-function multiply(x:number,y:number){
+const sum=a+b;                  // No spaces around operator
+
+function multiply(x:number,y:number){ // Missing spacing after commas
   return x*y;
 }
 ```
- 
+
 ### 4.6 Blank Lines
- 
-Always enforce a blank line between code blocks. Files must end with a newline character.
- 
-**ESLint Rule:** `newline-after-var`, `eol-last`, `padding-line-between-statements`
- 
+
+Add a single blank line between function declarations and logical blocks of code. Do not use multiple consecutive blank lines.
+
 ✅ **Do**
 ```typescript
-function init() {
-  // init code
+function initialize() {
+  // init logic
 }
- 
+
 function start() {
-  // start code
+  // start logic
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
-function init() {
-  // init code
+function initialize() {
+  // init logic
 }
-function start() {
-  // no blank line
-  // start code
+function start() {              // Missing blank line between functions
+  // start logic
 }
 ```
- 
+
 ### 4.7 Quotes and Template Literals
- 
-Use single quotes for strings. Use template literals (backticks) for string interpolation.
- 
-**ESLint Rule:** `quotes`, `prefer-template`
- 
+
+Use **double quotes (`"`)** for standard strings and JSX attributes. Use template literals (backticks) for string interpolation.
+
 ✅ **Do**
 ```typescript
-const name = 'Alice';
-const message = `Hello ${name}`;
-const path = 'user/profile';
+const name = "Alice";
+const greeting = `Hello, ${name}!`;
 ```
- 
+
 ❌ **Don't**
 ```typescript
-const name = "Alice";          // double quotes
-const msg = "Hello " + name;   // concatenation
-const path = `user/profile`;   // unnecessary
+const name = 'Alice';           // Single quotes
+const msg = "Hello, " + name;   // String concatenation instead of template literal
 ```
- 
+
 ---
- 
-## 5. Member Order
- 
-**ESLint Rule:** `eslint-plugin-sort-class-members`
- 
-Class members must appear in the following order: static properties, instance properties, constructor, static methods, public methods, private methods.
- 
+
+## 5. Comments and Documentation
+
+### 5.1 Single-line Comments
+
+Use `//` for short notes. Always place a space after `//` and place the comment above the referenced code.
+
 ✅ **Do**
 ```typescript
-class User {
-  // 1. Static properties
-  static maxUsers = 100;
- 
-  // 2. Instance properties
-  name: string;
-  age: number;
- 
-  // 3. Constructor
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
- 
-  // 4. Static methods
-  static getMaxUsers(): number {
-    return User.maxUsers;
-  }
- 
-  // 5. Public methods
-  getName(): string {
-    return this.name;
-  }
- 
-  // 6. Private methods
-  _calculateScore(): number {
-    // private logic
-    return 0;
-  }
-}
+// Verify that the user exists before proceeding
+const user = await findUser(id);
 ```
- 
----
- 
-## 6. Comments
- 
-### 6.1 Single-line Comments
- 
-Use `//` for short, descriptive notes. Always place a single space after `//`. Place the comment above the code it refers to.
- 
-**ESLint Rule:** `spaced-comment`
- 
-✅ **Do**
-```typescript
-// Initialize the application
-initApp();
- 
-// Fetch user data from API
-getUserData();
-```
- 
+
 ❌ **Don't**
 ```typescript
-//Initialize the app   // no space after //
-initApp();
- 
-initApp(); // Initialize   // inline only
+//Verify user existence        // Missing space after //
+const user = await findUser(id); // Inline comment
 ```
- 
-### 6.2 Multi-line Comments
- 
-Use `/* */` for detailed explanations. Each line inside must start with `*` aligned to the opening asterisk.
- 
-**ESLint Rule:** `multiline-comment-style`, `spaced-comment`
- 
+
+### 5.2 Multi-line Comments
+
+Use `/* ... */` for explanatory paragraphs or non-TSDoc block comments. Align asterisks on each line.
+
 ✅ **Do**
 ```typescript
 /*
- * This function processes user input
- * and returns the result.
- * Handles edge cases and data integrity.
+ * This helper calculates exponential backoff retry delays
+ * based on the number of previously failed attempts.
  */
 ```
- 
-❌ **Don't**
-```typescript
-/*
-This comment has no asterisks.
-Missing alignment.
-*/
-```
- 
-### 6.3 JSDoc Comments
- 
-Use JSDoc comments for all exported functions, methods, classes, and interfaces. Always document parameters and return values.
- 
-**ESLint Rule:** `eslint-plugin-jsdoc`
- 
+
+### 5.3 TSDoc Comments
+
+Use TSDoc block comments (`/** ... */`) on all exported functions, types, and components. Document parameters, return values, and exceptions using `@param`, `@returns`, and `@throws`. Do not include type annotations inside tags.
+
 ✅ **Do**
 ```typescript
 /**
- * Calculates the area of a rectangle.
+ * Calculates the total cost for an order item.
  *
- * @param {number} width - Rectangle width.
- * @param {number} height - Rectangle height.
- * @returns {number} The area of the rectangle.
+ * @param unitPrice - Price per item.
+ * @param quantity - Number of items ordered.
+ * @returns The total calculated price.
+ * @throws If quantity is less than one.
  */
-function calculateArea(
-  width: number,
-  height: number
-): number {
-  return width * height;
+function calculateCost(unitPrice: number, quantity: number): number {
+  if (quantity < 1) {
+    throw new Error("Quantity must be at least 1.");
+  }
+  return unitPrice * quantity;
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
 /**
- * Calculates the area.
- * Missing @param and @returns.
+ * Calculates cost.
+ * @param {number} unitPrice   // Do not include types in TSDoc tags
  */
-function calculateArea(
-  width: number,
-  height: number
-): number {
-  return width * height;
+function calculateCost(unitPrice: number, quantity: number): number {
+  return unitPrice * quantity;
 }
 ```
- 
+
 ---
- 
-## 7. Function Design
- 
-Keep functions small and focused. A function should do one thing only. Use arrow functions for callbacks.
- 
-**ESLint Rule:** `max-lines-per-function`
- 
+
+## 6. Function Design
+
+### 6.1 Small and Focused Functions
+
+Keep functions small and focused on a single responsibility.
+
 ✅ **Do**
 ```typescript
-const activeStudents = list.filter(student => student.isActive);
- 
-function getUserFullName(user: User): string {
+function formatUserName(user: User): string {
   return `${user.firstName} ${user.lastName}`;
 }
-```
- 
-❌ **Don't**
-```typescript
-function processUser(user: User) {
-  // validates, saves, sends email, logs -- too much!
+
+function validateEmail(email: string): boolean {
+  return email.endsWith("@juniv.edu");
 }
 ```
- 
+
+❌ **Don't**
+```typescript
+function processUserData(user: User) {
+  // Validates, computes tax, saves to DB, sends email, updates logs
+  // Doing too many unrelated things in one function!
+}
+```
+
+### 6.2 Arrow Functions for Callbacks
+
+Use arrow functions for inline callbacks and higher-order array methods.
+
+✅ **Do**
+```typescript
+const activeUsers = users.filter((user) => user.isActive);
+const names = users.map((user) => user.name);
+```
+
+❌ **Don't**
+```typescript
+const activeUsers = users.filter(function (user) {
+  return user.isActive;
+});
+```
+
 ---
- 
-## 8. Error Handling
- 
-Use try/catch only for genuinely exceptional situations. Always handle or rethrow caught errors. Do not swallow errors silently.
- 
-**ESLint Rule:** `@typescript-eslint/no-throw-literal`
- 
+
+## 7. Error Handling
+
+Handle or rethrow errors appropriately. Never silently swallow errors in empty catch blocks.
+
 ✅ **Do**
 ```typescript
 try {
-  const data = await fetchData();
-  processData(data);
+  const result = await fetchData();
+  processResult(result);
 } catch (error: unknown) {
-  console.error("Failed:", error);
-  throw error; // rethrow if needed
+  console.error("Failed to fetch data:", error);
+  throw error;
 }
 ```
- 
+
 ❌ **Don't**
 ```typescript
 try {
-  processData();
+  const result = await fetchData();
+  processResult(result);
 } catch {
+  // Silently swallowed error
 }
 ```
- 
+
 ---
- 
-## 9. Equality
- 
-Always use strict equality operators (`===` and `!==`). Never use `==` or `!=` as they allow type coercion and produce unexpected results.
- 
-**ESLint Rule:** `eqeqeq`
- 
+
+## 8. Equality
+
+Always use strict equality operators (`===` and `!==`). Never use loose equality operators (`==` and `!=`) to avoid unexpected type coercion.
+
 ✅ **Do**
 ```typescript
-if (value === 10) { }
-if (name !== '') { }
+if (status === "ACTIVE") {
+  // proceed
+}
+
+if (count !== 0) {
+  // proceed
+}
 ```
- 
+
 ❌ **Don't**
 ```typescript
-if (value == 10) { }   // type coercion!
-if (name != '') { }    // avoid !=
+if (status == "ACTIVE") {       // Loose equality
+}
+
+if (count != 0) {               // Loose inequality
+}
 ```
- 
+
 ---
- 
-## 10. Imports
- 
-Use ES Module imports. Group imports: external libraries first, then internal modules. Remove all unused imports.
- 
-**ESLint Rule:** `@typescript-eslint/no-unused-vars`, `import/order`
- 
+
+## 9. Imports and Module Management
+
+### 9.1 Import Organization
+
+Organize imports into distinct logical groups:
+1. External libraries and packages (`react`, `next/navigation`)
+2. Internal modules and services (`@/lib/...`, `@/services/...`, `@/components/...`)
+3. Type-only imports using `import type { ... }`
+
 ✅ **Do**
 ```typescript
-import fs from 'fs';
-import path from 'path';
- 
-import { Student } from './student.model';
-import { UserService } from './user.service';
+import { useState } from "react";
+import { redirect } from "next/navigation";
+
+import { prisma } from "@/lib/prisma";
+import { createPost } from "@/services/post.service";
+
+import type { UserProfile } from "@/types/auth";
 ```
- 
+
 ❌ **Don't**
 ```typescript
-import fs from 'fs';                     // if not used
-import { Student } from './student.model';
-import path from 'path';                 // wrong group order
+import { createPost } from "@/services/post.service";
+import { useState } from "react";        // Mixed group order
+import { unusedHelper } from "@/lib/utils"; // Unused import
 ```
- 
+
+### 9.2 Path Aliases
+
+Always use the `@/*` path alias defined in `tsconfig.json` to import modules from `src/`. Avoid deep relative path traversals (`../../`).
+
+✅ **Do**
+```typescript
+import { prisma } from "@/lib/prisma";
+import { findUserById } from "@/repositories/user.repository";
+```
+
+❌ **Don't**
+```typescript
+import { prisma } from "../../../lib/prisma";
+```
+
 ---
- 
+
 ## Standard-to-Reference Mapping
- 
-The table below maps each rule in this standard to its primary source reference.
- 
-| Coding Standard | Main Reference |
+
+The table below maps each rule in this standard to its primary source reference:
+
+| Standard Item | Primary Reference |
 |---|---|
-| camelCase naming | Microsoft TypeScript Handbook + Google Style Guide |
-| PascalCase (Class, Interface, Enum) | Microsoft TypeScript Handbook |
-| UPPER_SNAKE_CASE constants | Google TypeScript Style Guide |
-| Boolean prefix (is, has, should) | Google TypeScript Style Guide |
-| kebab-case filename | Google TypeScript Style Guide |
-| Explicit Types | Microsoft TypeScript Handbook |
-| Avoid any | typescript-eslint (no-explicit-any) |
-| const instead of let | Airbnb Style Guide + ESLint (prefer-const) |
-| Never use var | Airbnb Style Guide + ESLint (no-var) |
-| 2-space indentation | Google Style Guide + Airbnb Style Guide |
-| Max 100 characters | Google Style Guide |
-| Semicolons | Microsoft Coding Guidelines + Airbnb Style Guide |
-| Curly braces always | Google Style Guide + Airbnb Style Guide |
-| Spaces around operators | Google Style Guide |
-| Blank line between blocks | Airbnb Style Guide |
-| Single quotes | Airbnb Style Guide |
-| Template literals | Airbnb Style Guide |
-| Member order | ESLint Plugin (sort-class-members) |
-| Single-line comments | Google Style Guide |
-| Multi-line comments | Google Style Guide |
-| JSDoc comments | TypeScript Handbook + ESLint JSDoc |
-| Small functions | Airbnb Style Guide |
-| Arrow functions for callbacks | Airbnb Style Guide |
-| Error handling | Microsoft TypeScript Handbook |
-| Strict equality (===) | Airbnb Style Guide + JavaScript Standard Style |
-| Import order | Airbnb Style Guide + ESLint Import Plugin |
- 
+| `camelCase` naming | Microsoft TypeScript Handbook & Google Style Guide |
+| `PascalCase` (Types, Interfaces, Enums) | Microsoft TypeScript Handbook |
+| `UPPER_SNAKE_CASE` constants | Google TypeScript Style Guide |
+| Boolean prefix (`is`, `has`, `should`, `can`) | Google TypeScript Style Guide |
+| Layered file naming conventions | JU Forum Architecture Guidelines |
+| Explicit typing & No `any` | Microsoft TypeScript Handbook |
+| `const` over `let`, never `var` | Airbnb JavaScript Style Guide |
+| 2-space indentation | Google Style Guide & Biome Formatter |
+| Max 100 character line length | Google Style Guide |
+| Mandatory semicolons | Microsoft TypeScript Coding Guidelines |
+| Same-line opening braces | Google Style Guide |
+| Spaces around operators | Google Style Guide & Biome Formatter |
+| Double quotes for strings | Biome Formatter Default |
+| Single-line & Multi-line comments | Google Style Guide |
+| TSDoc comment blocks | TSDoc Standard & TypeDoc |
+| Single responsibility functions | Clean Code Principles |
+| Arrow functions for callbacks | Airbnb JavaScript Style Guide |
+| Error handling (No silent catch) | Microsoft TypeScript Handbook |
+| Strict equality (`===`, `!==`) | JavaScript Standard Style |
+| Import organization & Path aliases | Biome Assist & Next.js Guidelines |
+
 ---
- 
+
 ## References
- 
-1. Microsoft TypeScript Handbook
-2. Microsoft TypeScript Coding Guidelines
-3. Google TypeScript Style Guide
-4. typescript-eslint Documentation
-5. Airbnb JavaScript Style Guide
-6. JavaScript Standard Style (standardjs.com)
----
- 
-*TypeScript Coding Standard • Enforced via ESLint*
- 
+
+1. **Microsoft TypeScript Handbook:** https://www.typescriptlang.org/docs/handbook/
+2. **Microsoft TypeScript Coding Guidelines:** https://github.com/microsoft/TypeScript/wiki/Coding-guidelines
+3. **Google TypeScript Style Guide:** https://google.github.io/styleguide/tsguide.html
+4. **Biome Formatter & Linter:** https://biomejs.dev/
+5. **TSDoc Documentation Standard:** https://tsdoc.org/
+6. **Airbnb JavaScript Style Guide:** https://github.com/airbnb/javascript
