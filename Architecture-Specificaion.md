@@ -13,10 +13,10 @@ To ensure modularity, maintainability, type safety, and clear separation of conc
 The 3-Layered Architecture divides the application into three horizontal tiers, each with a single, strictly defined responsibility.
 
 ```mermaid
-graph TD
-    A["<b>Presentation Layer (UI & Actions)</b><br>Next.js App Router Pages, React Components, Server Actions<br><i>Captures user input, handles form state, renders UI</i>"]
-    B["<b>Business Logic Layer (BLL - Services)</b><br>Domain Services, Validations, Authorization Rules<br><i>Enforces domain rules, hashes passwords, orchestrates workflows</i>"]
-    C["<b>Data Access Layer (DAL - Repositories)</b><br>Prisma Repositories, Prisma Client Singleton, PostgreSQL<br><i>Executes database CRUD queries and transactions</i>"]
+flowchart TD
+    A["Presentation Layer (UI)<br/>• Next.js App Router Pages<br/>• React UI Components<br/>• Server Actions (src/actions)"]
+    B["Business Logic Layer (BLL)<br/>• Domain Services (src/services)<br/>• Input Validation & Auth Rules<br/>• Domain & Workflow Logic"]
+    C["Data Access Layer (DAL)<br/>• Repositories (src/repositories)<br/>• Prisma Client Singleton<br/>• PostgreSQL Database"]
 
     A -->|Invokes| B
     B -->|Queries| C
