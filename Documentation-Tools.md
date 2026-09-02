@@ -1,173 +1,186 @@
-## TypeScript Documentation Tools
+# TypeScript Documentation Tools
 
-This page provides the documentation tools and guidelines used in the JU Forum project for creating, maintaining, and managing TypeScript documentation.
+This document outlines the evaluation of automated documentation tools for the **JU Forum** project, details the rationale for selecting **TypeDoc**, and defines the **TSDoc** commenting standard to be followed across the codebase.
 
-### Download
-
-[📄 Download TypeScript Documentation Tools (PDF)](Documentation.pdf)
+---
 
 ## Contents
- 
-- [1. Introduction](#1-introduction)
-- [2. Advantages](#2-advantages)
-- [3. TypeDoc](#3-typedoc)
-  - [3.1 Introduction](#31-introduction)
-  - [3.2 Features](#32-features)
-  - [3.3 Advantages](#33-advantages)
-  - [3.4 Uses](#34-uses)
-  - [3.5 Example](#35-example)
-  - [3.6 TypeDoc Automatically Generates](#36-typedoc-automatically-generates)
-- [4. JSDoc](#4-jsdoc)
-  - [4.1 Introduction](#41-introduction)
-  - [4.2 Features](#42-features)
-  - [4.3 Advantages](#43-advantages)
-  - [4.4 Uses](#44-uses)
-  - [4.5 Example](#45-example)
-  - [4.6 JSDoc Automatically Generates](#46-jsdoc-automatically-generates)
-- [5. Difference Between TypeDoc and JSDoc](#5-difference-between-typedoc-and-jsdoc)
+
+- [1. Overview](#1-overview)
+- [2. Evaluated Documentation Tools](#2-evaluated-documentation-tools)
+  - [2.1 TypeDoc (Selected Tool)](#21-typedoc-selected-tool)
+  - [2.2 JSDoc (Alternative Evaluated)](#22-jsdoc-alternative-evaluated)
+- [3. Comparison: TypeDoc vs. JSDoc](#3-comparison-typedoc-vs-jsdoc)
+- [4. Decision Rationale](#4-decision-rationale)
+- [5. Project Documentation Standard: TSDoc](#5-project-documentation-standard-tsdoc)
+  - [5.1 Tag Specifications](#51-tag-specifications)
+  - [5.2 Code Examples](#52-code-examples)
+- [6. Generating Documentation](#6-generating-documentation)
+- [7. Documentation Rules for Contributors](#7-documentation-rules-for-contributors)
+
 ---
- 
-## 1. Introduction
- 
-TypeScript documentation tools are software that automatically generate documentation from TypeScript source code or documentation comments. They help developers understand how the code works without reading every line of the program.
- 
-In large TypeScript projects, there may be many classes, interfaces, functions, and variables. Reading the entire codebase can be difficult and time-consuming. Documentation tools solve this problem by organizing information into well-structured HTML pages or manuals. This makes the project easier to understand, maintain, and share with other developers.
- 
+
+## 1. Overview
+
+Before starting development on **JU Forum**, we evaluated documentation tooling options to establish how API references, domain services, repositories, and UI components would be documented and published.
+
+The goal was to choose a tool that integrates natively with TypeScript, eliminates duplicate type maintenance in comments, and automates structured documentation generation.
+
 ---
- 
-## 2. Advantages
- 
-- Automatically generates documentation from source code.
-- Makes code easier to understand and maintain.
-- Saves development and maintenance time.
-- Helps new developers learn the project quickly.
-- Improves collaboration among team members.
-- Keeps documentation consistent with the latest code.
--Helps understand if anyone join new 
+
+## 2. Evaluated Documentation Tools
+
+### 2.1 TypeDoc (Selected Tool)
+
+**TypeDoc** is a documentation generator built specifically for TypeScript projects.
+
+- **How it works:** TypeDoc runs the TypeScript compiler, analyzes the Abstract Syntax Tree (AST), and extracts exact types, interfaces, union types, and generics directly from source code. It pairs this type information with inline TSDoc comments (`/** ... */`) to produce structured HTML/Markdown documentation.
+- **Key Characteristics:**
+  - Understands TypeScript-specific constructs (generics, type aliases, union types, interfaces).
+  - Requires no manual type annotations in comment tags.
+  - Automatically stays in sync with code refactors and signature updates.
+
+### 2.2 JSDoc (Alternative Evaluated)
+
+**JSDoc** is the long-standing documentation standard originally built for JavaScript.
+
+- **How it works:** JSDoc parses structured comments and relies on developers manually annotating data types inside curly braces (e.g., `@param {string} email`, `@returns {Promise<User>}`).
+- **Key Characteristics:**
+  - Requires duplicate typing: types must be written once in TypeScript code and again inside comment blocks.
+  - Higher risk of documentation drifting out of sync when function signatures change.
+  - Limited native support for advanced TypeScript features like complex generics or conditional types.
+
 ---
- 
-## 3. TypeDoc
- 
-### 3.1 Introduction
- 
-TypeDoc is a documentation generator designed specifically for TypeScript projects. It automatically analyzes TypeScript source code and generates professional documentation without requiring developers to write separate documentation files.
- 
-TypeDoc understands TypeScript language features such as classes, interfaces, enums, modules, namespaces, and type definitions. It combines source code and JSDoc comments to produce organized HTML documentation.
- 
-### 3.2 Features
- 
-- Generates documentation automatically from TypeScript code.
-- Supports classes, interfaces, enums, modules, and namespaces.
-- Creates HTML documentation websites.
-- Automatically understands TypeScript type information.
-- Supports Markdown inside documentation comments.
-- Easy integration with TypeScript projects.
-### 3.3 Advantages
- 
-- Reduces manual documentation effort.
-- Keeps documentation synchronized with source code.
-- Improves project readability.
-- Makes APIs easier to understand.
-- Ideal for large TypeScript projects.
-### 3.4 Uses
- 
-- TypeScript applications
-- TypeScript libraries
-- TypeScript frameworks
-- API documentation
-### 3.5 Example
- 
-```typescript
-/**
- * Creates a Student object.
- */
-class Student {
-  name: string;
- 
-  constructor(name: string) {
-    this.name = name;
-  }
- 
-  /**
-   * Displays the student's name.
-   */
-  display(): void {
-    console.log(this.name);
-  }
-}
-```
- 
-### 3.6 TypeDoc Automatically Generates
- 
-- Student class documentation
-- Constructor documentation
-- `name` property
-- `display()` method
-- Method descriptions
-- Type information
----
- 
-## 4. JSDoc
- 
-### 4.1 Introduction
- 
-JSDoc is a documentation generator that creates documentation from specially formatted comments written above JavaScript or TypeScript code.
- 
-Instead of reading the implementation, developers can understand the purpose of a function or class simply by reading its documentation. JSDoc processes comments written using the `/** ... */` format and converts them into professional HTML documentation.
- 
-### 4.2 Features
- 
-- Supports both JavaScript and TypeScript.
-- Uses special documentation comments.
-- Documents functions, classes, variables, and methods.
-- Generates HTML documentation.
-- Supports parameter and return value descriptions.
-- Easy to integrate with existing projects.
-### 4.3 Advantages
- 
-- Easy to write and understand.
-- Improves code readability.
-- Makes functions easier to understand.
-- Supports both JavaScript and TypeScript projects.
-- Encourages better documentation practices.
-### 4.4 Uses
- 
-- JavaScript applications
-- TypeScript applications
-- API documentation
-- Library documentation
-### 4.5 Example
- 
-```typescript
-/**
- * Calculates the sum of two numbers.
- *
- * @param a The first number.
- * @param b The second number.
- * @returns The sum of both numbers.
- */
-function add(a: number, b: number): number {
-  return a + b;
-}
-```
- 
-### 4.6 JSDoc Automatically Generates
- 
-- Function name (`add`)
-- Function description
-- Parameters (`a`, `b`)
-- Return value
-- Function signature
----
- 
-## 5. Difference Between TypeDoc and JSDoc
- 
-| Feature | TypeDoc | JSDoc |
+
+## 3. Comparison: TypeDoc vs. JSDoc
+
+| Evaluation Criteria | TypeDoc (Selected) | JSDoc (Alternative) |
 |---|---|---|
-| Language Support | TypeScript only | JavaScript and TypeScript |
-| Documentation Source | Reads TypeScript code, types, and comments | Mainly reads documentation comments |
-| Type Information | Automatically understands TypeScript types | Types are usually written manually in comments |
-| Ease of Use | Less manual work | Requires more detailed comments |
-| Best Use | TypeScript applications, libraries, and frameworks | JavaScript or mixed JavaScript/TypeScript projects |
-| Main Focus | Automatic TypeScript documentation | Comment-based documentation |
-| Documentation Accuracy | More accurate because it uses TypeScript's type system | Depends on the quality of developer-written comments |
+| **Target Ecosystem** | TypeScript (`.ts`, `.tsx`) | JavaScript (`.js`) / Mixed |
+| **Type Source** | Extracted automatically from TypeScript AST | Manually written in comment tags (`{type}`) |
+| **Type Redundancy** | Zero redundancy (compiler-driven) | High (types duplicated in comments) |
+| **Generics Support** | Native support via `@typeParam` and inference | Limited / verbose syntax |
+| **Maintenance Effort** | Low (updates automatically with type changes) | High (comments must be updated manually) |
+| **Accuracy** | 100% type-accurate at build time | Prone to human error and comment drift |
+
+---
+
+## 4. Decision Rationale
+
+Based on the evaluation, **TypeDoc** was selected as the sole documentation tool for JU Forum.
+
+Since JU Forum is built entirely in strict TypeScript, using JSDoc would introduce unnecessary boilerplate and maintenance overhead. TypeDoc provides compiler-verified accuracy and allows developers to write clean **TSDoc** comments focused exclusively on behavioral descriptions, constraints, and error scenarios.
+
+---
+
+## 5. Project Documentation Standard: TSDoc
+
+All TypeScript files in JU Forum must use the **TSDoc** standard for inline documentation.
+
+### 5.1 Tag Specifications
+
+Do **not** include type declarations in TSDoc tags. Types are handled natively by TypeScript.
+
+| Tag | Purpose | Syntax |
+|---|---|---|
+| `@param` | Describes a function parameter | `@param paramName - Description` |
+| `@returns` | Explains the return value or result object | `@returns Description of return payload` |
+| `@throws` | Documents conditions under which an error is thrown | `@throws Description of error conditions` |
+| `@typeParam` | Explains a generic type parameter | `@typeParam T - Description of generic type` |
+
+---
+
+### 5.2 Code Examples
+
+#### 1. Repository Function (Data Access Layer)
+```typescript
+/**
+ * Retrieves a single record by its unique identifier.
+ *
+ * @param id - The unique record identifier.
+ * @returns The matching entity record, or `null` if not found.
+ * @throws If the database query fails.
+ */
+export const findById = (id: string) =>
+  prisma.item.findUnique({ where: { id } });
+```
+
+#### 2. Service Function (Business Logic Layer)
+```typescript
+/**
+ * Validates and processes a new submission.
+ *
+ * @param input - The payload containing item details and creator ID.
+ * @returns An ActionResult containing the created record ID on success, or a validation error message.
+ * @throws If an unrecoverable database or infrastructure error occurs.
+ */
+export async function createItem(input: {
+  title: string;
+  content: string;
+  authorId: string;
+}): Promise<ActionResult<{ id: string }>> {
+  // Business logic implementation
+}
+```
+
+#### 3. Server Action (Presentation Layer)
+```typescript
+/**
+ * Server Action that handles form submission for user registration.
+ *
+ * @param _ - The previous form state supplied by React useActionState (unused).
+ * @param formData - The incoming form submission data.
+ * @returns The action result if validation fails.
+ * @throws A redirect exception upon successful registration.
+ */
+export async function registerAction(_: unknown, formData: FormData) {
+  // Action implementation
+}
+```
+
+#### 4. Generic Type Definition
+```typescript
+/**
+ * Standard serializable response envelope returned by services and actions.
+ *
+ * @typeParam T - The optional success payload data type.
+ */
+export type ActionResult<T = undefined> =
+  | { success: true; data?: T; message?: string }
+  | { success?: false; message: string };
+```
+
+#### 5. React Component
+```typescript
+/**
+ * Renders an input form with validation feedback and submission pending state.
+ *
+ * @param props - Component properties including the action handler and submit label.
+ * @returns The rendered form element.
+ */
+export function FormContainer({ action, label }: FormContainerProps) {
+  // Component implementation
+}
+```
+
+---
+
+## 6. Generating Documentation
+
+To build the static HTML documentation site locally, run:
+
+```bash
+pnpm docs
+```
+
+TypeDoc will parse all TypeScript files in `src/`, extract the TSDoc comments, and output the generated documentation website to `./docs`.
+
+---
+
+## 7. Documentation Rules for Contributors
+
+1. **Document All Exported Symbols:** Every exported function, service, repository query, Server Action, type alias, and reusable React component must have a TSDoc block.
+2. **No Curly-Brace Types:** Never use JSDoc-style type tags (e.g. `@param {string} name`). Write `@param name - description` instead.
+3. **Describe Intent & Edge Cases:** Focus on what the function accomplishes, input preconditions, and unexpected side effects rather than restating the code.
+4. **Document Exceptions & Results:** Always specify when a function throws (`@throws`) or returns a failure envelope (`@returns`).
+5. **Keep Comments Synchronized:** When updating a function signature or logic, update its TSDoc comment in the same commit.
