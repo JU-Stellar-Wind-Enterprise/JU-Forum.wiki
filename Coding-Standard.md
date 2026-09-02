@@ -161,7 +161,7 @@ src/components/auth/LoginForm.tsx
 src/actions/auth.actions.ts
 src/services/auth.service.ts
 src/repositories/user.repository.ts
-src/app/verify-otp/page.tsx
+src/app/(auth)/verify-otp/page.tsx
 ```
 
 ❌ **Don't**
