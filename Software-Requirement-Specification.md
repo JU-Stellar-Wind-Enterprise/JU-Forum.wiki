@@ -142,7 +142,7 @@ As a university member (Student, Teacher, or Staff), I want to register using my
 **Success:**
 - **Registration:**
   - User opens the registration page.
-  - User submits the registration form with Full Name, official university email address (`@juniv.edu`), password (minimum 6 characters), academic batch/department, institutional role (Student, Faculty, or Staff), and an optional indicator to be considered for a moderator role.
+  - User submits the registration form with Full Name, official university email address (`@juniv.edu`), password (minimum 6 characters), institutional role (Student, Faculty, or Staff), and an optional indicator to be considered for a moderator role.
   - System verifies that the email address is unique, properly structured, and belongs to the institutional domain.
   - System registers a pending account, securely hashes the password using cryptographic protection, generates a 6-digit numeric OTP valid for 10 minutes, and sends it to the user's email address.
   - User is directed to the email verification screen.
